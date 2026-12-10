@@ -403,3 +403,8 @@ $('#importInput').onchange = async (e) => {
 
 // ---------- Arranque ----------
 showView(location.hash.slice(1));
+
+// Modo sin conexión / app instalable
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Sin modo offline:', err));
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablón</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo">📌 Tablón</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-view="notas" role="tab">📝 Notas</button>
+      <button class="tab" data-view="corcho" role="tab">🧷 Corcho</button>
+      <button class="tab" data-view="calendario" role="tab">📅 Calendario</button>
+    </nav>
+    <div class="tools">
+      <button id="exportBtn" class="ghost" title="Descargar copia de seguridad">⬇ Copia</button>
+      <label class="ghost file-btn" title="Restaurar copia de seguridad">⬆ Restaurar
+        <input type="file" id="importInput" accept="application/json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <!-- NOTAS -->
+  <section id="view-notas" class="view notes">
+    <aside class="note-sidebar">
+      <div class="row">
+        <input id="noteSearch" type="search" placeholder="Buscar notas…">
+        <button id="newNoteBtn" class="primary">+ Nueva</button>
+      </div>
+      <div id="noteList" class="note-list"></div>
+    </aside>
+    <article class="note-editor">
+      <div id="noteEmpty" class="empty big">Elige una nota o crea una nueva ✍️</div>
+      <div id="noteForm" hidden>
+        <div class="row editor-bar">
+          <button id="noteBack" class="ghost mobile-only">← Notas</button>
+          <span id="noteSaved" class="muted"></span>
+          <button id="deleteNoteBtn" class="danger">Borrar</button>
+        </div>
+        <input id="noteTitle" class="note-title" placeholder="Título">
+        <textarea id="noteBody" class="note-body" placeholder="Escribe aquí…"></textarea>
+      </div>
+    </article>
+  </section>
+
+  <!-- CORCHO -->
+  <section id="view-corcho" class="view">
+    <div class="row board-bar">
+      <button id="newPinBtn" class="primary">+ Nueva idea</button>
+      <span class="muted">Arrastra las notas para moverlas. 🎨 cambia el color.</span>
+    </div>
+    <div id="boardWrap" class="board-wrap">
+      <div id="board" class="board"></div>
+    </div>
+  </section>
+
+  <!-- CALENDARIO -->
+  <section id="view-calendario" class="view cal">
+    <div class="cal-main">
+      <div class="row cal-bar">
+        <button id="prevMonth" class="ghost">‹</button>
+        <h2 id="monthLabel"></h2>
+        <button id="nextMonth" class="ghost">›</button>
+        <button id="todayBtn" class="ghost">Hoy</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <aside class="cal-side">
+      <h3 id="dayLabel"></h3>
+      <form id="taskForm" class="row">
+        <input id="taskInput" placeholder="Nueva tarea…" autocomplete="off">
+        <button class="primary">Añadir</button>
+      </form>
+      <ul id="dayTasks" class="task-list"></ul>
+      <h3>Pendientes</h3>
+      <ul id="pendingTasks" class="task-list"></ul>
+    </aside>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

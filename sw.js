@@ -3,7 +3,7 @@
 //  Estrategia "primero la red": si hay internet, siempre carga
 //  la versión más nueva (y la guarda); si no hay, usa la guardada.
 // =====================================================
-const CACHE = 'tablon-v1';
+const CACHE = 'tablon-v2';
 const FILES = [
   './',
   './index.html',
